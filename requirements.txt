@@ -5,7 +5,7 @@ cryptography==46.0.5
 gitdb==4.0.10  
 gitpython==3.1.46  
 idna==3.7  
-pycparser==2.21  
+pycparser==3.0  
 pygithub==2.8.1  
 pyjwt==2.6.0  
 pynacl==1.6.2  
