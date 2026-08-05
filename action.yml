@@ -2,6 +2,11 @@ name: "Compile Arduino Sketches UV"
 description: >-
   Checks whether Arduino sketches will compile and produces a report of data from the compilations
 inputs:
+  enable-cache:
+    description: >-
+      Enable caching for Arduino CLI and Platforms
+    default: "false"
+    required: false
   cli-version:
     description: >-
       Version of Arduino CLI to use when building
@@ -75,16 +80,19 @@ runs:
       with:
         version: "0.10.7" 
         enable-cache: true
-        cache-dependency-glob: "uv.lock"
+        cache-dependency-glob: "${{ github.action_path }}/requirements.txt"
 
     - name: Install dependencies
       shell: bash
       working-directory: ${{ github.action_path }}
-      run: uv sync --no-dev 
+      run: |
+        uv venv
+        uv pip install -r requirements.txt
 
     - name: Run script
       shell: bash
       env:
+        INPUT_ENABLE-CACHE: ${{ inputs.enable-cache }}
         INPUT_CLI-VERSION: ${{ inputs.cli-version }}
         INPUT_FQBN: ${{ inputs.fqbn }}
         INPUT_LIBRARIES: ${{ inputs.libraries }}
